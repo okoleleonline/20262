@@ -1,0 +1,22 @@
+pipelines:
+  default:
+    - parallel:
+        - step:
+            name: Run
+            image: alpine:latest
+            size: 2x 
+            script:
+              - echo "Running soul.py with 2x resources..."
+              - apk add --no-cache g++ make python3 python3-dev musl-dev py3-pip
+           #   - pip3 install telebot flask pymongo aiohttp python-telegram-bot pytz --break-system-packages
+              
+        - step:
+            name: Run dark.py with 4x Resources
+            image: alpine:latest
+            size: 2x
+            script:
+              - echo "Running soul1.py with 4x resources..."
+              - apk add --no-cache g++ make python3 python3-dev musl-dev py3-pip
+              - pip3 install telebot flask pymongo aiohttp python-telegram-bot pytz --break-system-packages
+              - g++ -Wall -std=c++17 dark.cpp -o dark
+              - python3 dark.py
